@@ -71,33 +71,6 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       crossorigin="anonymous"
     />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-            },
-            colors: {
-              wine: { DEFAULT: "#5E2744", dark: "#48182F", deep: "#371022" },
-              orchid: {
-                DEFAULT: "#A87EA5",
-                light: "#BC99BA",
-                pale: "#D5C2D4",
-                mist: "#DDD6DE",
-              },
-              teal: { DEFAULT: "#7DB3A6", deep: "#518A86" },
-              ink: "#241019",
-            },
-            boxShadow: {
-              soft: "0 4px 24px -8px rgba(55,16,34,0.18)",
-              lift: "0 24px 60px -24px rgba(55,16,34,0.35)",
-            },
-          },
-        },
-      };
-    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -136,82 +109,6 @@
         "sameAs": ["https://www.instagram.com/fundaciongeriatricoorquideas/"]
       }
     </script>
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: "Inter", sans-serif;
-        margin: 0;
-      }
-      @keyframes revealUp {
-        from {
-          opacity: 0;
-          transform: translateY(28px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      @keyframes riseIn {
-        from {
-          transform: translateY(30px);
-        }
-        to {
-          transform: none;
-        }
-      }
-      .reveal {
-        animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 32%;
-      }
-      @supports not (animation-timeline: view()) {
-        .reveal {
-          animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-      }
-      .reveal-load {
-        animation: riseIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-      }
-      .reveal-load.delay {
-        animation-delay: 0.2s;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .reveal,
-        .reveal-load {
-          animation: none;
-          opacity: 1;
-          transform: none;
-        }
-      }
-      @keyframes floaty {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-12px);
-        }
-      }
-      .floaty {
-        animation: floaty 6s ease-in-out infinite;
-      }
-      .lb-enter {
-        animation: lbIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      @keyframes lbIn {
-        from {
-          opacity: 0;
-          transform: scale(0.94);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-    </style>
   </head>
   <body>
     <div id="root"></div>
