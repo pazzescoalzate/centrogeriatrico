@@ -124,16 +124,16 @@ export default function App() {
 
             <div className="grid grid-cols-2 gap-4 sm:gap-5">
               <div className="relative rounded-[1.4rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-square mt-6">
-                <img src="assets/fotos/hero-1.jpg" alt="Dos adultas mayores en la rampa de acceso de la Fundación Centro Geriátrico Orquídea, frente a la casa campestre de techo en madera, en Crucero de Combia, Pereira" className="absolute inset-0 w-full h-full object-cover" />
+                <img src="assets/fotos/hero-1.webp" alt="Dos adultas mayores en la rampa de acceso de la Fundación Centro Geriátrico Orquídea, frente a la casa campestre de techo en madera, en Crucero de Combia, Pereira" className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
               </div>
               <div className="relative rounded-[1.4rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-square">
-                <img src="assets/fotos/hero-2.jpg" alt="Enfermera acompañando a una adulta mayor en silla de ruedas en la terraza de la Fundación Centro Geriátrico Orquídea, con vista a la piscina, los jardines y las montañas de Pereira" className="absolute inset-0 w-full h-full object-cover" />
+                <img src="assets/fotos/hero-2.webp" alt="Enfermera acompañando a una adulta mayor en silla de ruedas en la terraza de la Fundación Centro Geriátrico Orquídea, con vista a la piscina, los jardines y las montañas de Pereira" className="absolute inset-0 w-full h-full object-cover" />
               </div>
               <div className="relative rounded-[1.4rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-square">
-                <img src="assets/fotos/hero-3.jpg" alt="Habitación amplia y luminosa con dos camas y vista al jardín en la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" />
+                <img src="assets/fotos/hero-3.webp" alt="Habitación amplia y luminosa con dos camas y vista al jardín en la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" />
               </div>
               <div className="relative rounded-[1.4rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-square -mt-6">
-                <img src="assets/fotos/hero-4.jpg" alt="Adulta mayor paseando con bastón por el sendero ajardinado de la Fundación Centro Geriátrico Orquídea, en un entorno campestre de Pereira" className="absolute inset-0 w-full h-full object-cover" />
+                <img src="assets/fotos/hero-4.webp" alt="Adulta mayor paseando con bastón por el sendero ajardinado de la Fundación Centro Geriátrico Orquídea, en un entorno campestre de Pereira" className="absolute inset-0 w-full h-full object-cover" />
               </div>
             </div>
 
