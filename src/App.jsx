@@ -222,7 +222,7 @@ export default function App() {
 
             {/* Servicio 1 */}
             <div className="reveal grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-              <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3] lg:h-[440px]">
+              <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3]">
                 <img src="assets/fotos/servicio-enfermeria.webp" alt="Enfermera tomando la tensión arterial a una adulta mayor junto al botiquín de primeros auxilios en la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
               </div>
               <div>
@@ -235,7 +235,7 @@ export default function App() {
 
             {/* Servicio 2 */}
             <div className="reveal grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-              <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3] lg:h-[440px] lg:order-2">
+              <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3] lg:order-2">
                 <img src="assets/fotos/servicio-atencion.webp" alt="Cuidadora acompañando a una adulta mayor en silla de ruedas en la terraza con vista a los jardines de la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="lg:order-1">
@@ -248,7 +248,7 @@ export default function App() {
 
             {/* Servicio 3 */}
             <div className="reveal grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-              <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3] lg:h-[440px]">
+              <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3]">
                 <img src="assets/fotos/servicio-cognitivo.webp" alt="Dos adultos mayores coloreando mandalas como actividad de estimulación cognitiva en la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
               </div>
               <div>
@@ -261,7 +261,7 @@ export default function App() {
 
             {/* Servicio 4 */}
             <div className="reveal grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-              <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3] lg:h-[440px] lg:order-2">
+              <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3] lg:order-2">
                 <img src="assets/fotos/servicio-bienestar.webp" alt="Adulto mayor sonriente disfrutando de un día soleado en un entorno campestre y seguro en la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="lg:order-1">
