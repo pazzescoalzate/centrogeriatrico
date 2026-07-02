@@ -8,22 +8,22 @@ export default function App() {
   // El primer FAQ inicia abierto, igual que en el original (faqs:[true,false,...])
   const [openFaqs, setOpenFaqs] = useState([true, false, false, false, false, false]);
 
-  // Mapa con carga diferida: el iframe solo se monta al entrar en viewport
-  const [mapVisible, setMapVisible] = useState(false);
-  const mapRef = useRef(null);
-
-  useEffect(() => {
-    const el = mapRef.current;
-    if (!el || mapVisible) return;
-    const obs = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        setMapVisible(true);
-        obs.disconnect();
-      }
-    }, { rootMargin: '200px' });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [mapVisible]);
+  // [DIAGNÓSTICO TEMPORAL] Mapa desactivado por completo — hook comentado.
+  // const [mapVisible, setMapVisible] = useState(false);
+  // const mapRef = useRef(null);
+  //
+  // useEffect(() => {
+  //   const el = mapRef.current;
+  //   if (!el || mapVisible) return;
+  //   const obs = new IntersectionObserver((entries) => {
+  //     if (entries[0].isIntersecting) {
+  //       setMapVisible(true);
+  //       obs.disconnect();
+  //     }
+  //   }, { rootMargin: '200px' });
+  //   obs.observe(el);
+  //   return () => obs.disconnect();
+  // }, [mapVisible]);
 
   const toggleNav = () => setNavOpen((v) => !v);
   const closeNav = () => setNavOpen(false);
@@ -437,6 +437,7 @@ export default function App() {
               <a href="https://maps.app.goo.gl/AiZw3gE6iJVgYrV49" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-teal-deep font-semibold px-6 py-3.5 rounded-full ring-1.5 ring-teal/40 hover:bg-teal/10 transition-colors"><i className="fas fa-directions"></i> Cómo llegar</a>
             </div>
           </div>
+          {/* [DIAGNÓSTICO TEMPORAL] Mapa desactivado por completo — no se renderiza iframe ni placeholder.
           <div ref={mapRef} className="reveal rounded-3xl overflow-hidden shadow-lift ring-1 ring-orchid-mist/60">
             {mapVisible ? (
               <iframe
@@ -456,6 +457,7 @@ export default function App() {
               </div>
             )}
           </div>
+          */}
         </div>
       </section>
 
