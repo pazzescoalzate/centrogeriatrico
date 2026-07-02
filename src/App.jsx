@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { galleryImages, faqs } from './data.js';
 
 export default function App() {
@@ -7,6 +7,23 @@ export default function App() {
   const [idx, setIdx] = useState(0);
   // El primer FAQ inicia abierto, igual que en el original (faqs:[true,false,...])
   const [openFaqs, setOpenFaqs] = useState([true, false, false, false, false, false]);
+
+  // Mapa con carga diferida: el iframe solo se monta al entrar en viewport
+  const [mapVisible, setMapVisible] = useState(false);
+  const mapRef = useRef(null);
+
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el || mapVisible) return;
+    const obs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        setMapVisible(true);
+        obs.disconnect();
+      }
+    }, { rootMargin: '200px' });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [mapVisible]);
 
   const toggleNav = () => setNavOpen((v) => !v);
   const closeNav = () => setNavOpen(false);
@@ -206,7 +223,7 @@ export default function App() {
             {/* Servicio 1 */}
             <div className="reveal grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
               <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3] lg:h-[440px]">
-                <img src="assets/fotos/servicio-enfermeria.jpg" alt="Enfermera tomando la tensión arterial a una adulta mayor junto al botiquín de primeros auxilios en la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                <img src="assets/fotos/servicio-enfermeria.webp" alt="Enfermera tomando la tensión arterial a una adulta mayor junto al botiquín de primeros auxilios en la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
               </div>
               <div>
                 <span className="inline-flex items-center gap-2 bg-orchid-pale/40 text-wine text-[12px] font-bold uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-full"><i className="fas fa-pills"></i> Atención médica</span>
@@ -219,7 +236,7 @@ export default function App() {
             {/* Servicio 2 */}
             <div className="reveal grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
               <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3] lg:h-[440px] lg:order-2">
-                <img src="assets/fotos/servicio-atencion.jpg" alt="Cuidadora acompañando a una adulta mayor en silla de ruedas en la terraza con vista a los jardines de la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                <img src="assets/fotos/servicio-atencion.webp" alt="Cuidadora acompañando a una adulta mayor en silla de ruedas en la terraza con vista a los jardines de la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="lg:order-1">
                 <span className="inline-flex items-center gap-2 bg-orchid-pale/40 text-wine text-[12px] font-bold uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-full"><i className="fas fa-hand-holding-heart"></i> Cuidado cercano</span>
@@ -232,7 +249,7 @@ export default function App() {
             {/* Servicio 3 */}
             <div className="reveal grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
               <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3] lg:h-[440px]">
-                <img src="assets/fotos/servicio-cognitivo.jpg" alt="Dos adultos mayores coloreando mandalas como actividad de estimulación cognitiva en la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                <img src="assets/fotos/servicio-cognitivo.webp" alt="Dos adultos mayores coloreando mandalas como actividad de estimulación cognitiva en la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
               </div>
               <div>
                 <span className="inline-flex items-center gap-2 bg-orchid-pale/40 text-wine text-[12px] font-bold uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-full"><i className="fas fa-brain"></i> Cuerpo y mente</span>
@@ -245,7 +262,7 @@ export default function App() {
             {/* Servicio 4 */}
             <div className="reveal grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
               <div className="relative rounded-[2rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft aspect-[4/3] lg:h-[440px] lg:order-2">
-                <img src="assets/fotos/servicio-bienestar.jpg" alt="Adulto mayor sonriente disfrutando de un día soleado en un entorno campestre y seguro en la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                <img src="assets/fotos/servicio-bienestar.webp" alt="Adulto mayor sonriente disfrutando de un día soleado en un entorno campestre y seguro en la Fundación Centro Geriátrico Orquídea, Pereira" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="lg:order-1">
                 <span className="inline-flex items-center gap-2 bg-orchid-pale/40 text-wine text-[12px] font-bold uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-full"><i className="fas fa-shield-heart"></i> Bienestar</span>
@@ -285,7 +302,7 @@ export default function App() {
           <div className="grid md:grid-cols-3 gap-7">
             <div className="reveal bg-white rounded-[1.75rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft hover:shadow-lift transition-all hover:-translate-y-1.5">
               <div className="relative h-52 overflow-hidden">
-                <img src="assets/fotos/modalidad-internado.jpg" alt="Adulta mayor residente en su habitación de la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover" loading="lazy" />
+                <img src="assets/fotos/modalidad-internado.webp" alt="Adulta mayor residente en su habitación de la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover" loading="lazy" />
                 <span className="absolute top-4 left-4 bg-wine text-white text-[11px] font-bold uppercase tracking-wide px-3 py-1.5 rounded-full">Más popular</span>
               </div>
               <div className="p-7">
@@ -302,7 +319,7 @@ export default function App() {
             </div>
             <div className="reveal bg-white rounded-[1.75rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft hover:shadow-lift transition-all hover:-translate-y-1.5">
               <div className="relative h-52 overflow-hidden">
-                <img src="assets/fotos/modalidad-temporal.jpg" alt="Adulto mayor disfrutando tranquilo de una bebida caliente en la sala de la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover" loading="lazy" />
+                <img src="assets/fotos/modalidad-temporal.webp" alt="Adulto mayor disfrutando tranquilo de una bebida caliente en la sala de la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover" loading="lazy" />
                 <span className="absolute top-4 left-4 bg-teal-deep text-white text-[11px] font-bold uppercase tracking-wide px-3 py-1.5 rounded-full">Flexible</span>
               </div>
               <div className="p-7">
@@ -319,7 +336,7 @@ export default function App() {
             </div>
             <div className="reveal bg-white rounded-[1.75rem] overflow-hidden ring-1 ring-orchid-mist/60 shadow-soft hover:shadow-lift transition-all hover:-translate-y-1.5">
               <div className="relative h-52 overflow-hidden">
-                <img src="assets/fotos/modalidad-dia.jpg" alt="Adulto mayor activo paseando por los jardines durante el día en la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover" loading="lazy" />
+                <img src="assets/fotos/modalidad-dia.webp" alt="Adulto mayor activo paseando por los jardines durante el día en la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover" loading="lazy" />
                 <span className="absolute top-4 left-4 bg-orchid text-white text-[11px] font-bold uppercase tracking-wide px-3 py-1.5 rounded-full">Por horas</span>
               </div>
               <div className="p-7">
@@ -347,25 +364,25 @@ export default function App() {
           </div>
           <div className="reveal grid grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[200px]">
             <button onClick={() => openLb(0)} className="group relative col-span-2 row-span-2 rounded-3xl overflow-hidden ring-1 ring-orchid-mist/60 cursor-pointer text-left">
-              <img src="assets/fotos/galeria-fachada.jpg" alt="Fachada campestre de dos plantas de la Fundación Centro Geriátrico Orquídea, con piscina, jardines y vista a las montañas en Crucero de Combia, Pereira" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+              <img src="assets/fotos/galeria-fachada.webp" alt="Fachada campestre de dos plantas de la Fundación Centro Geriátrico Orquídea, con piscina, jardines y vista a las montañas en Crucero de Combia, Pereira" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-wine-deep/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
                 <span className="text-white font-semibold flex items-center gap-2"><i className="fas fa-expand"></i> Nuestras instalaciones y piscina</span>
               </div>
             </button>
             <button onClick={() => openLb(1)} className="group relative rounded-3xl overflow-hidden ring-1 ring-orchid-mist/60 cursor-pointer text-left">
-              <img src="assets/fotos/galeria-sala.jpg" alt="Sala común con techo de madera y ventanales en arco donde los residentes comparten con el personal en la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+              <img src="assets/fotos/galeria-sala.webp" alt="Sala común con techo de madera y ventanales en arco donde los residentes comparten con el personal en la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-wine-deep/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span className="text-white text-sm font-semibold flex items-center gap-2"><i className="fas fa-expand"></i> Sala común con vista a las montañas</span></div>
             </button>
             <button onClick={() => openLb(2)} className="group relative rounded-3xl overflow-hidden ring-1 ring-orchid-mist/60 cursor-pointer text-left">
-              <img src="assets/fotos/galeria-bano.jpg" alt="Cuidadora acompañando a una residente en un baño amplio y accesible en la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+              <img src="assets/fotos/galeria-bano.webp" alt="Cuidadora acompañando a una residente en un baño amplio y accesible en la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-wine-deep/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span className="text-white text-sm font-semibold flex items-center gap-2"><i className="fas fa-expand"></i> Baños amplios y accesibles</span></div>
             </button>
             <button onClick={() => openLb(3)} className="group relative rounded-3xl overflow-hidden ring-1 ring-orchid-mist/60 cursor-pointer text-left">
-              <img src="assets/fotos/galeria-corredor.jpg" alt="Corredor exterior con rampa accesible y jardines junto a la casa campestre de la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+              <img src="assets/fotos/galeria-corredor.webp" alt="Corredor exterior con rampa accesible y jardines junto a la casa campestre de la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-wine-deep/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span className="text-white text-sm font-semibold flex items-center gap-2"><i className="fas fa-expand"></i> Corredores y rampas accesibles</span></div>
             </button>
             <button onClick={() => openLb(4)} className="group relative rounded-3xl overflow-hidden ring-1 ring-orchid-mist/60 cursor-pointer text-left">
-              <img src="assets/fotos/galeria-juegos.jpg" alt="Zona de terraza con mesa y juegos de mesa rodeada de naturaleza en la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+              <img src="assets/fotos/galeria-juegos.webp" alt="Zona de terraza con mesa y juegos de mesa rodeada de naturaleza en la Fundación Centro Geriátrico Orquídea, Pereira" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-wine-deep/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span className="text-white text-sm font-semibold flex items-center gap-2"><i className="fas fa-expand"></i> Zona de juegos y actividades</span></div>
             </button>
           </div>
@@ -417,11 +434,27 @@ export default function App() {
             </address>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="https://wa.me/573058958457?text=Quiero%20visitar%20la%20Fundaci%C3%B3n%20Centro%20Geri%C3%A1trico%20Orqu%C3%ADdea%20en%20Pereira" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 bg-teal hover:bg-teal-deep text-white font-semibold px-6 py-3.5 rounded-full transition-colors shadow-soft"><i className="fab fa-whatsapp text-lg"></i> Agendar visita</a>
-              <a href="https://maps.google.com/?q=4.8353532,-75.76321" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-teal-deep font-semibold px-6 py-3.5 rounded-full ring-1.5 ring-teal/40 hover:bg-teal/10 transition-colors"><i className="fas fa-directions"></i> Cómo llegar</a>
+              <a href="https://maps.app.goo.gl/AiZw3gE6iJVgYrV49" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-teal-deep font-semibold px-6 py-3.5 rounded-full ring-1.5 ring-teal/40 hover:bg-teal/10 transition-colors"><i className="fas fa-directions"></i> Cómo llegar</a>
             </div>
           </div>
-          <div className="reveal rounded-3xl overflow-hidden shadow-lift ring-1 ring-orchid-mist/60">
-            <iframe title="Mapa de ubicación de la Fundación Centro Geriátrico Orquídea en Pereira, Risaralda" src="https://maps.google.com/maps?q=4.8353532,-75.76321&t=m&z=16&output=embed&iwloc=near" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" className="w-full h-[460px] block border-0"></iframe>
+          <div ref={mapRef} className="reveal rounded-3xl overflow-hidden shadow-lift ring-1 ring-orchid-mist/60">
+            {mapVisible ? (
+              <iframe
+                title="Mapa de ubicación de la Fundación Centro Geriátrico Orquídea en Pereira, Risaralda"
+                src="https://www.google.com/maps?q=Fundaci%C3%B3n+Centro+geri%C3%A1trico+orqu%C3%ADdea,+Crucero+de+Combia,+Pereira&output=embed"
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-[460px] block border-0"
+              ></iframe>
+            ) : (
+              <div className="w-full h-[460px] flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-teal/15 via-orchid-mist/30 to-orchid-pale/25 text-center px-6">
+                <span className="flex items-center justify-center w-20 h-20 rounded-full bg-white text-teal-deep text-4xl shadow-soft ring-1 ring-orchid-mist/60">
+                  <i className="fas fa-map-location-dot"></i>
+                </span>
+                <span className="text-[15px] text-ink/70">Cargando mapa…</span>
+              </div>
+            )}
           </div>
         </div>
       </section>

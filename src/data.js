@@ -1,9 +1,9 @@
 export const galleryImages = [
-  { src: 'assets/fotos/galeria-fachada.jpg', alt: 'Fachada campestre de dos plantas de la Fundación Centro Geriátrico Orquídea, con piscina, jardines y vista a las montañas en Crucero de Combia, Pereira', cap: 'Nuestras instalaciones y piscina' },
-  { src: 'assets/fotos/galeria-sala.jpg', alt: 'Sala común con techo de madera y ventanales en arco donde los residentes comparten con el personal en la Fundación Centro Geriátrico Orquídea, Pereira', cap: 'Sala común con vista a las montañas' },
-  { src: 'assets/fotos/galeria-bano.jpg', alt: 'Cuidadora acompañando a una residente en un baño amplio y accesible en la Fundación Centro Geriátrico Orquídea, Pereira', cap: 'Baños amplios y accesibles' },
-  { src: 'assets/fotos/galeria-corredor.jpg', alt: 'Corredor exterior con rampa accesible y jardines junto a la casa campestre de la Fundación Centro Geriátrico Orquídea, Pereira', cap: 'Corredores y rampas accesibles' },
-  { src: 'assets/fotos/galeria-juegos.jpg', alt: 'Zona de terraza con mesa y juegos de mesa rodeada de naturaleza en la Fundación Centro Geriátrico Orquídea, Pereira', cap: 'Zona de juegos y actividades' },
+  { src: 'assets/fotos/galeria-fachada.webp', alt: 'Fachada campestre de dos plantas de la Fundación Centro Geriátrico Orquídea, con piscina, jardines y vista a las montañas en Crucero de Combia, Pereira', cap: 'Nuestras instalaciones y piscina' },
+  { src: 'assets/fotos/galeria-sala.webp', alt: 'Sala común con techo de madera y ventanales en arco donde los residentes comparten con el personal en la Fundación Centro Geriátrico Orquídea, Pereira', cap: 'Sala común con vista a las montañas' },
+  { src: 'assets/fotos/galeria-bano.webp', alt: 'Cuidadora acompañando a una residente en un baño amplio y accesible en la Fundación Centro Geriátrico Orquídea, Pereira', cap: 'Baños amplios y accesibles' },
+  { src: 'assets/fotos/galeria-corredor.webp', alt: 'Corredor exterior con rampa accesible y jardines junto a la casa campestre de la Fundación Centro Geriátrico Orquídea, Pereira', cap: 'Corredores y rampas accesibles' },
+  { src: 'assets/fotos/galeria-juegos.webp', alt: 'Zona de terraza con mesa y juegos de mesa rodeada de naturaleza en la Fundación Centro Geriátrico Orquídea, Pereira', cap: 'Zona de juegos y actividades' },
 ];
 
 export const faqs = [
