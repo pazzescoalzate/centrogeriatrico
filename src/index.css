@@ -29,8 +29,9 @@ body {
 }
 .reveal {
   animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-timeline: view();
-  animation-range: entry 0% entry 32%;
+  /* [PRUEBA DIAGNÓSTICO] scroll-driven animation desactivada temporalmente */
+  /* animation-timeline: view(); */
+  /* animation-range: entry 0% entry 32%; */
 }
 @supports not (animation-timeline: view()) {
   .reveal {
